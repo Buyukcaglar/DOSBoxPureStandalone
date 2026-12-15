@@ -6,13 +6,21 @@ in `MODE_ZERO` after shutdown. The former version-8 serializer restores mounts
 before DOS/machine state, restores PIC late, and restores DOS handles after PIC.
 Mounted VHD handles are independent of DOS `Files[]` and hold memory-file refs.
 
-States made with a standard child use version 9. Their bounded envelope contains
+States made with a standard child carry a disk envelope, marked by the high bit
+of the stored version byte (`DBPArchive::disk_state`); the low bits hold the
+upstream machine-state version. References below to version-9 disk states mean
+this envelope. Release 2026.10.08 stored it as plain version 9, with a version-8
+machine state inside. Upstream later assigned version 9 to its PIC tick flag, so
+a version-9 state with a valid envelope length and checksum is loaded as that
+released format, and any other version-9 state as an ordinary upstream state.
+Release 2026.10.08 rejects states written by later builds. The envelope contains
 the complete child bytes, current mount slot, canonical parent/child names and
 exact 512-byte binding. A 64-bit content generation digest binds the disk bytes
 to their snapshot header, independent of the host save publication generation.
 All mounted children together are limited to 512 MiB
 for this state feature; larger disks continue to mount/save normally but state
-operations fail clearly. Ordinary packages retain version-8 compatibility.
+operations fail clearly. Ordinary packages use the upstream
+state layout unchanged.
 Unrelated ordinary overlay files retain existing upstream save-state semantics.
 
 Before any live restoration, validate version, running/configuration header,

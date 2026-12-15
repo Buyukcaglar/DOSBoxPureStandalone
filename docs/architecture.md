@@ -1387,7 +1387,7 @@ rebases the restored disk timeline for publication. A private current-state
 backup rolls back reported deeper decoder errors before execution resumes;
 rollback failure fences disk publication and requires restart. Aggregate child snapshots
 are capped at 512 MiB; the normal disk storage cap remains unchanged. Ordinary
-packages keep version-8 states. See the [state contract](milestone5-state-design.md)
+packages use upstream's state format, and a flag in the stored version byte marks disk states. See the [state contract](milestone5-state-design.md)
 for buffer-growth behavior, memory cost and decoder limits.
 
 Persistence refusal before the DOS shell exists returns a failed content load,

@@ -324,7 +324,8 @@ For example, make the Windows 98 package default to fullscreen and mouse lock:
   limited to 512 MiB of aggregate child bytes. Larger children still mount and
   save normally, but state operations fail. Snapshots have full-copy memory and
   latency costs; callers must refresh state buffers after child growth. Ordinary
-  packages retain version-8 states. Preserve known-good save backups.
+  packages use upstream's state format. States from release 2026.10.08 still load,
+  but that release cannot load states written by later builds. Preserve known-good save backups.
 - Synthetic fixed/dynamic disk, lifecycle, fault, recovery, concurrency and
   state checks have passed, with reviewed Process Monitor coverage of 139
   required launches and no observed loose fixture disks or archive extraction.

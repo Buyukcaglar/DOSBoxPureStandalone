@@ -1,6 +1,6 @@
 # Upstream migration verification
 
-The latest synchronization is the [6 October 2026 Codeberg migration](#6-october-2026-codeberg-migration).
+The latest synchronization is the [15 December 2026 migration](#15-december-2026-migration).
 The sections immediately below retain the 1 October verification record.
 
 These are historical synchronization records. The later
@@ -245,3 +245,38 @@ These checks cover the generated fixtures. They do not establish real Windows
 guest boot compatibility, full Unicode FAT behavior in a guest OS, every CPU
 mode, every disk format, or corrupt embedded-resource dialogs. The 1 October
 acceptance limits above and the documented experimental VHD limits still apply.
+
+## 15 December 2026 migration
+
+| Component | Before | Upstream revision | Resulting revision |
+| --- | --- | --- | --- |
+| DOSBox Pure | `47118e82b6374673edddc74ffbbb67f21faaf629` | `34362414999c5cf55e1481d93c3332d460df539d` | `62250b87001ff038ad41f58f602dbee2f492fcbf` |
+| Unleashed | `13c95da689229ce05498bc4b951bfbeb0f558952` | `9c4e2067a8117ab5338a5905d3e4409f5c18a094` | `222128a0d8505bc7023a24f4eb84af93918e4acf` |
+| ZillaLib | `a2796bfe0faebe3e5de14b75d6b45866f1576f14` | `81425c0cf32a0e6956e1d0a85484f0812f7e3e0e` | Fast-forward, no downstream changes |
+
+The core receives 24 upstream commits (through 1.0-preview8 and two later fixes),
+the frontend three and ZillaLib two. Six core files had text conflicts.
+
+- **Save states:** upstream and this fork had both assigned version 9 to
+  different layouts. Disk states now use a flag in the version byte, and disk
+  states from release 2026.10.08 still load. See the
+  [state contract](milestone5-state-design.md).
+- **Mounting:** upstream removed the `dosc_path` parameter and `[VARIANT]` DOSC
+  names. The memory-backed `archive_file` parameter is retained.
+- **Patch drive:** upstream adopted the same utility loop correction, so this is
+  no longer a downstream difference.
+
+Validation of the `ReleaseGLCORE|x64` build (zero warnings and errors), using the
+unchanged 2026.10.08 packager:
+
+- 132 patch-utility, 34,251 VHD codec and 121 save-transaction checks passed; the
+  latter two under AddressSanitizer.
+- The synthetic archive runner, all 21 VHD identity cases, and the full milestone-5
+  matrix (64 case groups, 114 launches) passed.
+- A disk state written by the released 2026.10.08 executable restored correctly.
+  That executable refused a new state without changing the saved disk.
+
+Process Monitor was not run for this migration, so it adds no new no-extraction
+evidence. Real games, real Windows guests and the new upstream audio, volume and
+mouse behavior were not exercised. Results are under ignored
+`work/upstream-sync-20261215/`.
