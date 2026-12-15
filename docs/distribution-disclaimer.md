@@ -27,7 +27,7 @@ Exact source revisions and binary hashes are in `BUILD-INFO.txt`. Obtain the
 complete corresponding source, including the recorded submodules, with:
 
 ```powershell
-git clone --recurse-submodules --branch 2026.10.08 https://github.com/Buyukcaglar/DOSBoxPureStandalone.git
+git clone --recurse-submodules --branch 2026.12.15 https://github.com/Buyukcaglar/DOSBoxPureStandalone.git
 ```
 
 GitHub's automatic root source ZIP does not include the contents of submodules.

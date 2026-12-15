@@ -276,7 +276,14 @@ unchanged 2026.10.08 packager:
 - A disk state written by the released 2026.10.08 executable restored correctly.
   That executable refused a new state without changing the saved disk.
 
-Process Monitor was not run for this migration, so it adds no new no-extraction
-evidence. Real games, real Windows guests and the new upstream audio, volume and
-mouse behavior were not exercised. Results are under ignored
+Process Monitor 4.21 then captured 39 launches of the same executable from the
+archive, VHD identity and save-state suites (2,786,439 events, every launch
+covered). It showed no physical game-member paths, no base archive mutations and
+no files created in temporary directories. Writes outside the isolated test
+roots were NTFS metadata and paging flushes of existing directory indexes; Intel
+GPU shader cache files were also written. The fault, crash and concurrency suites
+were not recaptured.
+
+Real games, real Windows guests and the new upstream audio, volume and mouse
+behavior were not exercised. Results are under ignored
 `work/upstream-sync-20261215/`.
